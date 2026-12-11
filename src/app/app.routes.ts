@@ -1,44 +1,86 @@
 import { Routes } from '@angular/router';
-import { HomeComponent } from './components/home/home.component';
-import { CartComponent } from './components/cart/cart.component';
-import { AuthPageComponent } from './components/auth-page/auth-page.component';
-import { authGuard } from './auth.guard';
-import { ProductDetailComponent } from './components/product-detail/product-detail.component';
-import { ProfileComponent } from './components/profile/profile.component';
-import { FavoritesComponent } from './components/favorites/favorites.component';
-import { SurpriseToysComponent } from './components/surprise-toys/surprise-toys.component';
-import { FinalPresentationComponent } from './components/final-presentation/final-presentation.component';
-import { CompareComponent } from './components/compare/compare.component';
+import { authGuard } from '@core/guards/auth.guard';
 
 export const routes: Routes = [
   {
     path: ':lang',
     children: [
       { path: '', redirectTo: 'home', pathMatch: 'full' },
-      { path: 'home', component: HomeComponent },
-      { path: 'cart', component: CartComponent },
-      { path: 'auth', component: AuthPageComponent },
-      { path: 'product-detail/:id', component: ProductDetailComponent },
+      {
+        path: 'home',
+        loadComponent: () =>
+          import('@features/catalog/pages/home/home.component').then(
+            (m) => m.HomeComponent
+          ),
+      },
+      {
+        path: 'cart',
+        loadComponent: () =>
+          import('@features/cart/pages/cart/cart.component').then(
+            (m) => m.CartComponent
+          ),
+      },
+      {
+        path: 'auth',
+        loadComponent: () =>
+          import('@features/auth/pages/auth-page/auth-page.component').then(
+            (m) => m.AuthPageComponent
+          ),
+      },
+      {
+        path: 'product-detail/:id',
+        loadComponent: () =>
+          import(
+            '@features/product/pages/product-detail/product-detail.component'
+          ).then((m) => m.ProductDetailComponent),
+      },
       {
         path: 'profile',
         canActivate: [authGuard],
-        component: ProfileComponent,
+        loadComponent: () =>
+          import('@features/profile/pages/profile/profile.component').then(
+            (m) => m.ProfileComponent
+          ),
       },
-      { path: 'favorites', component: FavoritesComponent },
-      { path: 'surprise-toys', component: SurpriseToysComponent },
-      { path: 'final-presentation', component: FinalPresentationComponent },
-      { path: 'compare', component: CompareComponent },
+      {
+        path: 'favorites',
+        loadComponent: () =>
+          import(
+            '@features/favorites/pages/favorites/favorites.component'
+          ).then((m) => m.FavoritesComponent),
+      },
+      {
+        path: 'surprise-toys',
+        loadComponent: () =>
+          import(
+            '@features/showcase/pages/surprise-toys/surprise-toys.component'
+          ).then((m) => m.SurpriseToysComponent),
+      },
+      {
+        path: 'final-presentation',
+        loadComponent: () =>
+          import(
+            '@features/showcase/pages/final-presentation/final-presentation.component'
+          ).then((m) => m.FinalPresentationComponent),
+      },
+      {
+        path: 'compare',
+        loadComponent: () =>
+          import('@features/compare/pages/compare/compare.component').then(
+            (m) => m.CompareComponent
+          ),
+      },
       {
         path: 'placing-order',
         loadComponent: () =>
-          import('./components/placing-order/placing-order.component').then(
-            (m) => m.PlacingOrderComponent
-          ),
+          import(
+            '@features/checkout/pages/placing-order/placing-order.component'
+          ).then((m) => m.PlacingOrderComponent),
       },
       {
         path: 'help',
         loadComponent: () =>
-          import('./components/help-chat/help-chat.component').then(
+          import('@features/help/pages/help-chat/help-chat.component').then(
             (m) => m.HelpChatComponent
           ),
       },

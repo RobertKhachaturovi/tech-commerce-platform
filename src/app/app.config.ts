@@ -22,7 +22,7 @@ import {
   FavoritesState,
   CompareState,
   ProductsState,
-} from './state';
+} from '@core/state';
 
 export const appConfig: ApplicationConfig = {
   providers: [
