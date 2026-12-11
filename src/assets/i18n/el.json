@@ -302,7 +302,9 @@
     "ENTER_AMOUNT": "Εισάγετε το ποσό",
     "FROM": "Από:",
     "TO": "Σε:",
-    "RESULT": "{{ amount }} {{ from }} = {{ converted }} {{ to }}"
+    "RESULT": "{{ amount }} {{ from }} = {{ converted }} {{ to }}",
+    "SWAP": "Αντιστροφή νομισμάτων",
+    "HINT": "Εισαγάγετε ποσό για να δείτε τη μετατροπή."
   },
   "RECEIPT_TITLE": "Έλεγχος απόδειξης",
   "RECEIPT_NUMBER_LABEL": "Αριθμός απόδειξης",

@@ -353,6 +353,8 @@
     "ENTER_AMOUNT": "Betrag eingeben",
     "FROM": "Von:",
     "TO": "Nach:",
-    "RESULT": "{{ amount }} {{ from }} = {{ converted }} {{ to }}"
+    "RESULT": "{{ amount }} {{ from }} = {{ converted }} {{ to }}",
+    "SWAP": "Währungen tauschen",
+    "HINT": "Betrag eingeben, um die Umrechnung zu sehen."
   }
 }

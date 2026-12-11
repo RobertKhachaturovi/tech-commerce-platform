@@ -82,3 +82,19 @@ img.rounded,
   border-radius: 50%;
   object-fit: cover;
 }
+
+/* Exchange modal: single card — no extra white Material surface */
+.exchange-dialog-panel {
+  .mat-mdc-dialog-container {
+    --mdc-dialog-container-shape: 20px;
+    padding: 0;
+  }
+
+  .mat-mdc-dialog-surface,
+  .mdc-dialog__surface {
+    padding: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: visible;
+  }
+}

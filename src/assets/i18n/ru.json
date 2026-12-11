@@ -353,6 +353,8 @@
     "ENTER_AMOUNT": "Введите сумму",
     "FROM": "Из:",
     "TO": "В:",
-    "RESULT": "{{ amount }} {{ from }} = {{ converted }} {{ to }}"
+    "RESULT": "{{ amount }} {{ from }} = {{ converted }} {{ to }}",
+    "SWAP": "Поменять валюты",
+    "HINT": "Введите сумму, чтобы увидеть конвертацию."
   }
 }

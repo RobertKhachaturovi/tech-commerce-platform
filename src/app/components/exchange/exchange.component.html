@@ -1,31 +1,65 @@
-<div class="currency-exchange">
-    <h3>{{ 'CURRENCY.TITLE' | translate }}</h3>
+<div class="currency-exchange" role="dialog" aria-labelledby="exchange-title">
+  <header class="exchange-header">
+    <h3 id="exchange-title">{{ 'CURRENCY.TITLE' | translate }}</h3>
+    <button type="button" class="exchange-close" (click)="close()" [attr.aria-label]="'CLOSE_BUTTON' | translate">
+      <mat-icon>close</mat-icon>
+    </button>
+  </header>
 
-    <div class="exchange-input">
-
-        <label>{{ 'CURRENCY.AMOUNT' | translate }}</label>
-        <input type="number" [(ngModel)]="amount" [placeholder]="'CURRENCY.ENTER_AMOUNT' | translate" min="0"
-            (focus)="onInputFocus()" (input)="convertCurrency()" />
-
-        <label>{{ 'CURRENCY.FROM' | translate }}</label>
-        <select [(ngModel)]="fromCurrency" (change)="convertCurrency()">
-            <option *ngFor="let cur of currencies" [value]="cur">
-                {{ cur }}
-            </option>
-        </select>
-
-        <label>{{ 'CURRENCY.TO' | translate }}</label>
-        <select [(ngModel)]="toCurrency" (change)="convertCurrency()">
-            <option *ngFor="let cur of currencies" [value]="cur">
-                {{ cur }}
-            </option>
-        </select>
+  <div class="exchange-form">
+    <div class="field">
+      <label for="exchange-amount">{{ 'CURRENCY.AMOUNT' | translate }}</label>
+      <input
+        id="exchange-amount"
+        type="number"
+        inputmode="decimal"
+        [(ngModel)]="amount"
+        [placeholder]="'CURRENCY.ENTER_AMOUNT' | translate"
+        min="0"
+        step="any"
+        (focus)="onInputFocus()"
+        (input)="convertCurrency()"
+      />
     </div>
 
-    <div class="exchange-results" *ngIf="convertedAmount !== null">
-        <p>
-            {{ 'CURRENCY.RESULT' | translate:{ amount: amount, from: fromCurrency, converted: convertedAmount, to:
-            toCurrency } }}
-        </p>
+    <div class="currency-row">
+      <div class="field field--grow">
+        <label for="exchange-from">{{ 'CURRENCY.FROM' | translate }}</label>
+        <select id="exchange-from" [(ngModel)]="fromCurrency" (change)="convertCurrency()">
+          <option *ngFor="let cur of currencies" [value]="cur">{{ cur }}</option>
+        </select>
+      </div>
+
+      <button type="button" class="swap-btn" (click)="swapCurrencies()" [attr.aria-label]="'CURRENCY.SWAP' | translate">
+        <mat-icon>swap_horiz</mat-icon>
+      </button>
+
+      <div class="field field--grow">
+        <label for="exchange-to">{{ 'CURRENCY.TO' | translate }}</label>
+        <select id="exchange-to" [(ngModel)]="toCurrency" (change)="convertCurrency()">
+          <option *ngFor="let cur of currencies" [value]="cur">{{ cur }}</option>
+        </select>
+      </div>
     </div>
+  </div>
+
+  <div class="exchange-results" *ngIf="convertedAmount !== null" aria-live="polite">
+    <mat-icon class="result-icon">currency_exchange</mat-icon>
+    <p>
+      {{
+        'CURRENCY.RESULT'
+          | translate
+            : {
+                amount: amount,
+                from: fromCurrency,
+                converted: convertedAmount,
+                to: toCurrency
+              }
+      }}
+    </p>
+  </div>
+
+  <p class="exchange-hint" *ngIf="convertedAmount === null">
+    {{ 'CURRENCY.HINT' | translate }}
+  </p>
 </div>

@@ -329,7 +329,9 @@
     "ENTER_AMOUNT": "Enter amount",
     "FROM": "From:",
     "TO": "To:",
-    "RESULT": "{{ amount }} {{ from }} = {{ converted }} {{ to }}"
+    "RESULT": "{{ amount }} {{ from }} = {{ converted }} {{ to }}",
+    "SWAP": "Swap currencies",
+    "HINT": "Enter an amount to see the conversion."
   },
   "RECEIPT_TITLE": "Check Receipt",
   "RECEIPT_NUMBER_LABEL": "Receipt Number",

@@ -756,7 +756,10 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
   openExchangeModal() {
     this.dialog.open(CurrencyExchangeComponent, {
-      width: '350px',
+      width: 'min(440px, calc(100vw - 32px))',
+      maxWidth: 'calc(100vw - 32px)',
+      panelClass: 'exchange-dialog-panel',
+      autoFocus: 'dialog',
     });
   }
   isFavorite(product: any): boolean {

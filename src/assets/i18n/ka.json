@@ -354,6 +354,8 @@
     "ENTER_AMOUNT": "შეიყვანეთ თანხა",
     "FROM": "დან:",
     "TO": "მდე:",
-    "RESULT": "{{ amount }} {{ from }} = {{ converted }} {{ to }}"
+    "RESULT": "{{ amount }} {{ from }} = {{ converted }} {{ to }}",
+    "SWAP": "ვალუტების გადაცვლა",
+    "HINT": "შეიყვანეთ თანხა კონვერტაციის სანახავად."
   }
 }

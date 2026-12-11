@@ -326,7 +326,9 @@
     "ENTER_AMOUNT": "金額を入力してください",
     "FROM": "から：",
     "TO": "へ：",
-    "RESULT": "{{ amount }} {{ from }} = {{ converted }} {{ to }}"
+    "RESULT": "{{ amount }} {{ from }} = {{ converted }} {{ to }}",
+    "SWAP": "通貨を入れ替え",
+    "HINT": "金額を入力すると換算結果が表示されます。"
   },
   "RECEIPT_TITLE": "領収書の確認",
   "RECEIPT_NUMBER_LABEL": "領収書番号",

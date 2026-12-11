@@ -3,8 +3,18 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  overflow: hidden;
+  overflow: visible;
   position: relative;
+}
+
+// Fixed drawer is out of flow; don't reserve a full row in the flex layout (desktop).
+@media (min-width: 901px) {
+  .sidenav-container {
+    flex: 0 0 0;
+    width: 0;
+    min-width: 0;
+    overflow: visible;
+  }
 }
 
 .sidenav-content {
@@ -471,6 +481,11 @@
 }
 
 @media (max-width: 900px) {
+  .sidenav-container {
+    width: 100%;
+    flex: 1 1 auto;
+  }
+
   .sidenav {
     position: relative;
     width: 100%;

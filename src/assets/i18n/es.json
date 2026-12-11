@@ -352,6 +352,8 @@
     "ENTER_AMOUNT": "Ingrese la cantidad",
     "FROM": "De:",
     "TO": "A:",
-    "RESULT": "{{ amount }} {{ from }} = {{ converted }} {{ to }}"
+    "RESULT": "{{ amount }} {{ from }} = {{ converted }} {{ to }}",
+    "SWAP": "Intercambiar monedas",
+    "HINT": "Introduce un importe para ver la conversión."
   }
 }

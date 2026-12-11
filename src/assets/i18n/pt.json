@@ -326,7 +326,9 @@
     "ENTER_AMOUNT": "Insira o valor",
     "FROM": "De:",
     "TO": "Para:",
-    "RESULT": "{{ amount }} {{ from }} = {{ converted }} {{ to }}"
+    "RESULT": "{{ amount }} {{ from }} = {{ converted }} {{ to }}",
+    "SWAP": "Trocar moedas",
+    "HINT": "Digite um valor para ver a conversão."
   },
   "RECEIPT_TITLE": "Verificação do recibo",
   "RECEIPT_NUMBER_LABEL": "Número do recibo",
